@@ -1,0 +1,285 @@
+/* ============================
+   إعدادات أساسية
+============================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #0b0e14;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard {
+    display: flex;
+    height: 100vh;
+}
+
+/* ============================
+   القائمة الجانبية
+============================ */
+.sidebar {
+    width: 320px;
+    background: #151b26;
+    border-right: 1px solid #2d3748;
+    padding: 20px;
+    overflow-y: auto;
+    transition: all 0.3s;
+}
+
+[dir="rtl"] .sidebar {
+    border-left: 1px solid #2d3748;
+    border-right: none;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4fd1c5;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar h2 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #cbd5e0;
+    border-bottom: 1px solid #2d3748;
+    padding-bottom: 10px;
+}
+
+.log-item {
+    background: #1e2533;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #f56565;
+}
+
+[dir="rtl"] .log-item {
+    border-right: 4px solid #f56565;
+    border-left: none;
+}
+
+/* ============================
+   الخريطة
+============================ */
+.map-area {
+    flex-grow: 1;
+    position: relative;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    min-height: 300px;
+}
+
+.header-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    left: 60px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(21, 27, 38, 0.9);
+    padding: 10px 20px;
+    border-radius: 8px;
+    gap: 10px;
+}
+
+/* ============================
+   أزرار اللغة
+============================ */
+.lang-selector button {
+    background: #2d3748;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    margin-left: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.lang-selector button:hover {
+    background: #4fd1c5;
+    color: #0b0e14;
+}
+
+/* ============================
+   أيقونة Pin
+============================ */
+.pin {
+    width: 24px;
+    height: 24px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 2px solid white;
+}
+
+.pin.red {
+    background: #f56565;
+    animation: pulse 1.5s infinite;
+}
+
+.pin.green {
+    background: #48bb78;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(245, 101, 101, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(245, 101, 101, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 101, 101, 0); }
+}
+
+.empty-btn {
+    background: #48bb78;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.stats-box {
+    background: #2d3748;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid #4fd1c5;
+}
+
+#full-bins-count {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f56565;
+}
+
+/* ============================
+   Media Queries - Responsive
+============================ */
+
+/* --- شاشات متوسطة / تابلت --- */
+@media (max-width: 1024px) {
+    .dashboard {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        max-height: 250px;
+        overflow-y: scroll;
+        border-right: none;
+        border-bottom: 1px solid #2d3748;
+    }
+    .map-area {
+        flex-grow: 1;
+        height: calc(100vh - 250px);
+    }
+    .header-overlay {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+    .lang-selector {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    #municipality-select {
+        width: 100%;
+        margin-top: 5px;
+        font-size: 14px;
+        height: 40px;
+    }
+}
+
+/* --- شاشة صغيرة جدًا / موبايل --- */
+@media (max-width: 768px) {
+
+    body, html {
+        overflow: hidden;
+    }
+
+    /* إخفاء الشريط الجانبي */
+    .sidebar {
+        display: none;
+    }
+
+    /* الخريطة تأخذ كامل الشاشة */
+    .map-area {
+        flex-grow: 1;
+        height: 100vh;
+        position: relative;
+    }
+
+    /* قائمة البلديات فقط فوق الخريطة */
+    .header-overlay {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 15px;
+        z-index: 1000;
+        flex-direction: column;
+        background: rgba(21, 27, 38, 0.9);
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    /* إخفاء العناصر غير الضرورية */
+    .header-overlay h1,
+    .lang-selector,
+    .stats-box {
+        display: none;
+    }
+
+    #municipality-select {
+        display: block;
+        width: 100%;
+        font-size: 14px;
+        padding: 8px;
+        border-radius: 8px;
+        background: rgb(71, 84, 100);
+        color: white;
+        border: none;
+        outline: none;
+    }
+
+    /* تحسين حجم الخريطة */
+    #map {
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+    }
+
+    /* تحسين popups على الموبايل */
+    .leaflet-popup-content {
+        font-size: 13px;
+    }
+
+    .empty-btn {
+        font-size: 12px;
+        padding: 6px;
+    }
+}
+
+/* --- تحسينات عامة على الخريطة ---
+   لضمان عرض جيد لجميع الأجهزة */
+#map {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+}

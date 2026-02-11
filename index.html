@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mostaganem Propre - Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">MostaClean</div>
+            <div class="stats-box">
+                <span id="full-bins-count">0</span> : <span id="stats-label">Sacs pleins</span>
+            </div>
+            <div id="log-container">
+                <h2 id="sidebar-title">Journal d'Alertes</h2>
+                <div id="logs"></div>
+            </div>
+        </aside>
+
+        <main class="map-area">
+            <div id="map"></div>
+            <div class="header-overlay">
+                <h1 style="font-size: 26px;" id="main-title">Gestion des Déchets - Mostaganem</h1>
+
+                <div class="lang-selector">
+                    <button onclick="setLanguage('fr')">FR</button>
+                    <button onclick="setLanguage('ar')">AR</button>
+                    <button onclick="setLanguage('en')">EN</button>
+                </div>
+
+                <select style="border-radius:15px;background:rgb(71, 84, 100); height:40px;color:white;:rgb(2, 23, 51)"
+                    id="municipality-select" onchange="filterByMunicipality()">
+                    <option value="all">Toutes les Communes (الكل)</option>
+                    <option value="mostaganem">Mostaganem (مستغانم)</option>
+
+                    <option value="khayr_eddine">Khayr Eddine (خير الدين)</option>
+                    <option value="sayada">Sayada (صيادة)</option>
+                    <option value="ain_boudinar">Ain Boudinar (عين بودينار)</option>
+
+                    <option value="ain_tedles">Ain Tedles (عين تادلس)</option>
+                    <option value="sour">Sour (سور)</option>
+                    <option value="sidi_belattar">Sidi Belattar (سيدي بلعطار)</option>
+                    <option value="oued_el_kheir">Oued El Kheir (وادي الخير)</option>
+
+                    <option value="bouguirat">Bouguirat (بوقيرات)</option>
+                    <option value="safsaf">Safsaf (الصفصاف)</option>
+                    <option value="sirat">Sirat (سيرات)</option>
+                    <option value="souaflia">Souaflia (السوافلية)</option>
+
+                    <option value="sidi_lakhdar">Sidi Lakhdar (سيدي لخضر)</option>
+                    <option value="hadjadj">Hadjadj (حجاج)</option>
+                    <option value="benabdelmalek_ramdane">Benabdelmalek Ramdane (بن عبد المالك رمضان)</option>
+
+                    <option value="sidi_ali">Sidi Ali (سيدي علي)</option>
+                    <option value="ouled_maallah">Ouled Maallah (أولاد مع الله)</option>
+                    <option value="tazgait">Tazgait (تزقايت)</option>
+
+                    <option value="mesra">Mesra (ماسرة)</option>
+                    <option value="ain_sidi_cherif">Ain Sidi Cherif (عين سيدي شريف)</option>
+                    <option value="mansourah">Mansourah (منصورة)</option>
+                    <option value="touahria">Touahria (الطواهرية)</option>
+
+                    <option value="achaacha">Achaacha (عشعاشة)</option>
+                    <option value="khadra">Khadra (خضرة)</option>
+                    <option value="nekmaria">Nekmaria (النكمارية)</option>
+                    <option value="ouled_boughalem">Ouled Boughalem (أولاد بوغالم)</option>
+
+                    <option value="hassi_mamèche">Hassi Mamèche (حصي ماماش)</option>
+                    <option value="mazagran">Mazagran (مزغران)</option>
+                    <option value="stidia">Stidia (ستيديا)</option>
+
+                    <option value="ain_nouissy">Ain Nouissy (عين النويصي)</option>
+                    <option value="fornaka">Fornaka (فرناكة)</option>
+                    <option value="el_hassiane">El Hassiane (الحسيان)</option>
+                </select>
+            </div>
+        </main>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
